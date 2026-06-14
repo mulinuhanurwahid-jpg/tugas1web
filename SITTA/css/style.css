@@ -1,0 +1,408 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* BODY */
+body {
+  background: #f1f5f9;
+}
+
+/* LAYOUT */
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #0f2a44;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px;
+  margin-bottom: 5px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar .active {
+  background: #1e3a5f;
+  color: white;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOPBAR */
+.topbar {
+  background: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+/* CONTENT */
+.content {
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+/* GRID CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 14px;
+  color: gray;
+}
+
+.card h1 {
+  margin-top: 10px;
+}
+
+/* BUTTON */
+.btn {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* BUTTON VARIANT */
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-warning {
+  background: #facc15;
+}
+
+.btn-warning:hover {
+  background: #eab308;
+}
+
+.btn-light {
+  background: #e5e7eb;
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  width: 100%;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+/* IMAGE */
+img {
+  border-radius: 8px;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+  width: 100%;
+  background: #e5e7eb;
+  border-radius: 20px;
+  margin: 15px 0;
+}
+
+.progress-bar {
+  height: 20px;
+  background: #22c55e;
+  border-radius: 20px;
+  width: 0%;
+  transition: 0.5s;
+  text-align: center;
+  color: white;
+  font-size: 12px;
+}
+
+/* TIMELINE */
+.timeline {
+  margin-top: 20px;
+}
+
+.timeline-item {
+  padding: 10px;
+  border-left: 3px solid #3b82f6;
+  margin-bottom: 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  /* SIDEBAR HIDDEN */
+  .sidebar {
+    position: fixed;
+    left: -240px;
+    top: 0;
+    height: 100%;
+    transition: 0.3s;
+    z-index: 100;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  /* MAIN FULL */
+  .main {
+    width: 100%;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    justify-content: space-between;
+  }
+
+  /* HAMBURGER */
+  .menu-btn {
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  /* CARDS JADI 1 KOLOM */
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* GRID STOK */
+  #list {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* INPUT & BUTTON */
+  input {
+    font-size: 14px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* DARK MODE */
+body.dark {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* CARD */
+body.dark .card {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+/* TOPBAR */
+body.dark .topbar {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+/* SIDEBAR */
+body.dark .sidebar {
+  background: #020617;
+}
+
+/* TEXT */
+body.dark p {
+  color: #cbd5e1;
+}
+
+/* INPUT */
+body.dark input {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+}
+
+/* TABLE */
+body.dark table {
+  background: #1e293b;
+}
+
+body.dark th,
+body.dark td {
+  border-color: #334155;
+}
+
+/* BUTTON */
+body.dark .btn-light {
+  background: #334155;
+  color: white;
+}
+
+/* ANIMASI LOGIN CARD */
+.login-card {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  animation: slideFadeIn 0.8s ease forwards;
+}
+
+/* KEYFRAMES */
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MODAL HIDDEN DEFAULT */
+.modal {
+  display: none; /* penting */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* SHOW MODAL */
+.modal.show {
+  display: flex;
+}
+
+/* MODAL CONTENT */
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+
+  /* animasi */
+  transform: scale(0.8);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+/* SAAT AKTIF */
+.modal.show .modal-content {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* CLOSE BUTTON */
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* BACKGROUND LOGIN GAMBAR */
+.login-bg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 15px;
+
+  background: url("../img/bg.jpg") no-repeat center center/cover;
+  position: relative;
+}
+
+/* OVERLAY GELAP */
+.login-bg::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* gelap biar teks jelas */
+}
+
+/* CARD DI ATAS BACKGROUND */
+.login-bg .card {
+  position: relative;
+  z-index: 1;
+}
+/* ANIMASI BACKGROUND LOGIN */
+.login-bg {
+  animation: fadeBg 1.5s ease-in-out;
+}
+
+@keyframes fadeBg {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeBg {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

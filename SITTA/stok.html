@@ -1,0 +1,123 @@
+
+<head>
+  <title>Stok Bahan Ajar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>SITTA</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a class="active">📦 Informasi Bahan Ajar</a>
+    <a href="tracking.html">🚚 Tracking</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+<div class="topbar">
+
+  <div style="display:flex; align-items:center; gap:10px;">
+    <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+    <strong>SITTA</strong>
+  </div>
+
+  <div>
+    <button class="btn btn-light" onclick="logout()">Logout</button>
+  </div>
+
+</div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- HEADER -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <div>
+          <h2>Data Bahan Ajar</h2>
+          <p style="color:gray;">Kelola stok bahan ajar</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="tambah()">
+          + Tambah Data
+        </button>
+      </div>
+
+      <!-- LIST GRID -->
+      <div id="list" style="
+        display:grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap:15px;
+      "></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleSidebar() {
+  document.querySelector(".sidebar").classList.toggle("active");
+}
+</script>
+
+<script src="js/data.js"></script>
+<script>
+
+/* LOAD DATA */
+function loadData() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  dataBahanAjar.forEach(item => {
+
+    // kondisi stok
+    let badgeColor = "#22c55e";
+    if (item.stok < 200) badgeColor = "#f59e0b";
+    if (item.stok < 100) badgeColor = "#ef4444";
+
+    list.innerHTML += `
+      <div class="card">
+        <img src="${item.cover}" style="width:100%; height:140px; object-fit:cover; margin-bottom:10px;">
+
+        <h3>${item.namaBarang}</h3>
+        <p style="color:gray;">${item.kodeBarang}</p>
+
+        <p style="margin-top:10px;">
+          Stok: 
+          <b style="color:${badgeColor}">
+            ${item.stok}
+          </b>
+        </p>
+      </div>
+    `;
+  });
+}
+
+/* TAMBAH DATA */
+function tambah() {
+  dataBahanAjar.push({
+    kodeBarang: "NEW001",
+    namaBarang: "Buku Baru",
+    stok: Math.floor(Math.random() * 300),
+    cover: "img/pengantar_komunikasi.jpg"
+  });
+
+  loadData();
+}
+
+/* LOGOUT */
+function logout() {
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+window.onload = loadData;
+
+</script>
+
+</body>
+</html>

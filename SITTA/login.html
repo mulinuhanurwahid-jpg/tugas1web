@@ -1,0 +1,140 @@
+
+<head>
+  <title>Login SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-bg
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  padding:15px;
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+">
+
+<div class="card login-card" style="width:320px; text-align:center;">
+
+  <h2 style="margin-bottom:5px;">SITTA</h2>
+  <p style="color:gray; margin-bottom:20px;">Silakan login ke sistem</p>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <button class="btn btn-primary" style="width:100%;" onclick="login()">
+    Login
+  </button>
+
+  <p style="margin-top:15px; font-size:14px;">
+    <a href="#" onclick="openModal('lupaModal')">Lupa Password?</a>
+  </p>
+
+  <p style="font-size:14px;">
+    Belum punya akun? 
+    <a href="#" onclick="openModal('daftarModal')">Daftar</a>
+  </p>
+
+
+</div>
+
+<!-- MODAL LUPA PASSWORD -->
+<div id="lupaModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('lupaModal')">&times;</span>
+    <h3>Lupa Password</h3>
+    <input type="email" id="lupaEmail" placeholder="Masukkan Email">
+    <button class="btn btn-primary" onclick="lupaPassword()">Kirim</button>
+  </div>
+</div>
+
+<!-- MODAL DAFTAR -->
+<div id="daftarModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('daftarModal')">&times;</span>
+    <h3>Daftar Akun</h3>
+    <input type="text" id="namaBaru" placeholder="Nama">
+    <input type="email" id="emailBaru" placeholder="Email">
+    <input type="password" id="passwordBaru" placeholder="Password">
+    <button class="btn btn-primary" onclick="daftar()">Daftar</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+
+/* LOGIN */
+function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const user = dataPengguna.find(
+    u => u.email === email && u.password === password
+  );
+
+  if (user) {
+    localStorage.setItem("user", JSON.stringify(user));
+    window.location.href = "dashboard.html";
+  } else {
+    alert("email/password salah");
+  }
+  
+}
+
+/* MODAL */
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add("show");
+}
+
+/* CLOSE MODAL */
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove("show");
+}
+
+/* LUPA PASSWORD */
+function lupaPassword() {
+  const email = document.getElementById("lupaEmail").value;
+  const user = dataPengguna.find(u => u.email === email);
+
+  if (user) {
+    alert("Password anda: " + user.password);
+  } else {
+    alert("Email tidak ditemukan");
+  }
+}
+
+/* DAFTAR */
+function daftar() {
+  const nama = document.getElementById("namaBaru").value;
+  const email = document.getElementById("emailBaru").value;
+  const password = document.getElementById("passwordBaru").value;
+
+  if (!nama || !email || !password) {
+    alert("Semua field harus diisi");
+    return;
+  }
+
+  dataPengguna.push({
+    id: dataPengguna.length + 1,
+    nama: nama,
+    email: email,
+    password: password,
+    role: "User",
+    lokasi: "-"
+  });
+
+  alert("Pendaftaran berhasil!");
+  closeModal("daftarModal");
+}
+window.onclick = function(event) {
+  document.querySelectorAll(".modal").forEach(modal => {
+    if (event.target === modal) {
+      modal.classList.remove("show");
+    }
+  });
+}
+</script>
+
+</body>
+</html>

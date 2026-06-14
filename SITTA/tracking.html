@@ -1,0 +1,134 @@
+
+<head>
+  <title>Tracking Pengiriman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>SITTA</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="stok.html">📦 Stok</a>
+    <a class="active">🚚 Tracking</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+<div class="topbar">
+
+  <div style="display:flex; align-items:center; gap:10px;">
+    <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+    <strong>SITTA</strong>
+  </div>
+
+  <div>
+    <button class="btn btn-light" onclick="logout()">Logout</button>
+  </div>
+
+</div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- SEARCH BOX -->
+      <div class="card">
+        <h3>Cari Nomor Delivery Order</h3>
+
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <input type="text" id="noDO" placeholder="Masukkan Nomor DO">
+          <button class="btn btn-primary" onclick="cari()">Cari</button>
+        </div>
+      </div>
+
+      <!-- HASIL -->
+      <div id="hasil"></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleSidebar() {
+  document.querySelector(".sidebar").classList.toggle("active");
+}
+</script>
+
+<script src="js/data.js"></script>
+<script>
+
+/* PROGRESS STATUS */
+function getProgress(status) {
+  if (status === "Dikirim") return 50;
+  if (status === "Dalam Perjalanan") return 75;
+  if (status === "Selesai") return 100;
+  return 25;
+}
+
+/* CARI DATA */
+function cari() {
+  const no = document.getElementById("noDO").value;
+  const data = dataTracking[no];
+
+  if (!data) {
+    alert("Data tidak ditemukan");
+    return;
+  }
+
+  const progress = getProgress(data.status);
+
+  let timelineHTML = "";
+  data.perjalanan.forEach(p => {
+    timelineHTML += `
+      <div class="timeline-item">
+        <b>${p.waktu}</b><br>
+        ${p.keterangan}
+      </div>
+    `;
+  });
+
+  document.getElementById("hasil").innerHTML = `
+    <div class="card">
+
+      <h3>${data.nama}</h3>
+      <p style="color:gray;">Nomor DO: ${data.nomorDO}</p>
+
+      <div style="margin-top:10px;">
+        <p><b>Status:</b> ${data.status}</p>
+        <p><b>Ekspedisi:</b> ${data.ekspedisi}</p>
+        <p><b>Total:</b> ${data.total}</p>
+      </div>
+
+      <!-- PROGRESS BAR -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar">${progress}%</div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline">
+        ${timelineHTML}
+      </div>
+
+    </div>
+  `;
+
+  // animasi progress
+  setTimeout(() => {
+    document.getElementById("progressBar").style.width = progress + "%";
+  }, 100);
+}
+
+/* LOGOUT */
+function logout() {
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

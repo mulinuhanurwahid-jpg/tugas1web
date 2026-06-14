@@ -1,0 +1,158 @@
+
+<head>
+  <title>Dashboard SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>SITTA</h2>
+
+    <a class="active">🏠 Dashboard</a>
+    <a href="stok.html">📦 Informasi Bahan Ajar</a>
+    <a href="tracking.html">🚚 Tracking Pengiriman</a>
+    <a>📊 Laporan</a>
+    <a>🕘 Histori Transaksi</a>
+  </div>
+  
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <strong>SITTA</strong>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:15px;">
+        <span id="userInfo"></span>
+        <button class="btn btn-light" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- HEADER -->
+      <div style="margin-bottom:20px;">
+        <h2>Dashboard Aplikasi SITTA</h2>
+        <p style="color:gray;">
+          Ringkasan stok bahan ajar dan delivery order aktif
+        </p>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="cards">
+        <div class="card">
+          <h3>Total Stok</h3>
+          <h1 id="totalStok">0</h1>
+          <small>unit bahan ajar</small>
+        </div>
+
+        <div class="card">
+          <h3>Total Bahan Ajar</h3>
+          <h1 id="totalItem">0</h1>
+          <small>jenis barang</small>
+        </div>
+
+        <div class="card">
+          <h3>Stok Kritis</h3>
+          <h1 id="stokKritis" style="color:#f59e0b;">0</h1>
+          <small>stok rendah</small>
+        </div>
+
+        <div class="card">
+          <h3>DO Aktif</h3>
+          <h1 id="doAktif" style="color:#2563eb;">0</h1>
+          <small>delivery berjalan</small>
+        </div>
+      </div>
+
+      <!-- AKSI CEPAT -->
+      <div class="card">
+        <h3>Aksi Cepat</h3>
+        <p style="color:gray; margin-bottom:15px;">
+          Pilih fitur untuk mulai bekerja
+        </p>
+
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-warning" onclick="goStok()">📦 Kelola Stok</button>
+          <button class="btn btn-primary" onclick="goTracking()">🚚 Cek Tracking</button>
+          <button class="btn btn-light">📊 Lihat Laporan</button>
+        </div>
+      </div>
+
+      <!-- INFORMASI -->
+      <div class="card">
+        <h3>Tentang SITTA</h3>
+        <p style="margin-top:10px; line-height:1.6; color:#555;">
+          Sistem Informasi Tiras dan Transaksi Bahan Ajar (SITTA) digunakan untuk 
+          mengelola distribusi bahan ajar Universitas Terbuka. Sistem ini membantu 
+          dalam monitoring stok, tracking pengiriman, serta pengelolaan transaksi 
+          secara efisien.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleSidebar() {
+  document.querySelector(".sidebar").classList.toggle("active");
+}
+</script>
+
+<script src="js/data.js"></script>
+<script>
+
+/* USER INFO */
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (user) {
+  document.getElementById("userInfo").innerHTML =
+    `👤 ${user.nama}`;
+}
+
+/* DASHBOARD DATA */
+function loadDashboard() {
+  let totalStok = 0;
+  let stokKritis = 0;
+
+  dataBahanAjar.forEach(item => {
+    totalStok += item.stok;
+    if (item.stok < 200) stokKritis++;
+  });
+
+  document.getElementById("totalStok").innerText = totalStok;
+  document.getElementById("totalItem").innerText = dataBahanAjar.length;
+  document.getElementById("stokKritis").innerText = stokKritis;
+  document.getElementById("doAktif").innerText =
+    Object.keys(dataTracking).length;
+}
+
+/* NAVIGATION */
+function goStok() {
+  window.location.href = "stok.html";
+}
+
+function goTracking() {
+  window.location.href = "tracking.html";
+}
+
+/* LOGOUT */
+function logout() {
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
